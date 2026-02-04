@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Супер важная игра 🔥</title>
+
+<style>
+body {
+    margin: 0;
+    overflow: hidden;
+    font-family: Arial, sans-serif;
+    background: linear-gradient(#ffe6f0, #ffd6eb);
+    text-align: center;
+}
+
+#score {
+    position: fixed;
+    top: 10px;
+    width: 100%;
+    font-size: 22px;
+    font-weight: bold;
+}
+
+.heart {
+    position: absolute;
+    font-size: 40px;
+    cursor: pointer;
+}
+
+#final {
+    position: fixed;
+    inset: 0;
+    background: #ffe6f0;
+    display: none;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+}
+
+h1 {
+    font-size: 24px;
+    max-width: 90%;
+}
+
+button {
+    padding: 18px 30px;
+    font-size: 22px;
+    border-radius: 14px;
+    border: none;
+    margin: 10px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+#yes { background: #4CAF50; color: white; transition: 0.2s; }
+#no { background: #ff4d4d; color: white; }
+</style>
+</head>
+
+<body>
+
+<div id="score">Сердечки: 0 / 10</div>
+
+<div id="final">
+    <h1 id="question">Пойдёшь со мной на свидание? 🤔</h1>
+    <button id="yes" onclick="win()">ДА</button>
+    <button id="no" onclick="no()">НЕТ</button>
+</div>
+
+<script>
+let score = 0;
+let yesSize = 1;
+let step = 0;
+
+const memes = [
+"Нажала нет… ошибка 404 💀",
+"Система не принимает этот ответ",
+"Попробуй ещё раз 😌",
+"Ты уверена? Перепроверь",
+"Кнопка нет перегрелась 🔥",
+"ДА выглядит безопаснее",
+"Алгоритм рекомендует ДА",
+"NASA тоже выбрало бы ДА 🚀",
+"Это судьба, я проверял",
+"Нет — временно недоступно",
+"Сервер: выбери ДА",
+"Последнее предупреждение 😏",
+"ДА = бесплатный дофамин",
+"Ты же знаешь правильный ответ",
+"Сдавайся 😌❤️"
+];
+
+function spawnHeart() {
+    if (score >= 10) return;
+
+    const heart = document.createElement("div");
+    heart.className = "heart";
+    heart.innerText = "🔥";
+    heart.style.left = Math.random() * 90 + "vw";
+    heart.style.top = "-50px";
+
+    document.body.appendChild(heart);
+
+    let fall = setInterval(() => {
+        heart.style.top = heart.offsetTop + 3 + "px";
+        if (heart.offsetTop > window.innerHeight) {
+            heart.remove();
+            clearInterval(fall);
+        }
+    }, 16);
+
+    heart.onclick = () => {
+        heart.remove();
+        clearInterval(fall);
+        score++;
+        document.getElementById("score").innerText = `Сердечки: ${score} / 10`;
+        if (score >= 10) showFinal();
+    };
+}
+
+function showFinal() {
+    document.getElementById("final").style.display = "flex";
+}
+
+function win() {
+    document.body.innerHTML = "<h1 style='margin-top:40vh'>УРААА 🙉<br>Лучший выбор в жизни</h1>";
+}
+
+function no() {
+    if (step < memes.length) {
+        document.getElementById("question").innerText = memes[step];
+        step++;
+    }
+
+    yesSize += 0.25;
+    document.getElementById("yes").style.transform = `scale(${yesSize})`;
+}
+
+setInterval(spawnHeart, 800);
+</script>
+
+</body>
+</html>
